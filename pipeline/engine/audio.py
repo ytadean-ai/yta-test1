@@ -162,6 +162,22 @@ def sfx(name: str) -> np.ndarray:
         d = 0.25
         x = _bandsweep(n(d), 6000, 1200)
         return _norm(x * _env(n(d), 0.001, 0.08), 0.6)
+
+    if name == "slap":
+        b = _RNG.standard_normal(n(0.12)).astype(np.float32)
+        b = _lowpass(b, 3500) - _lowpass(b, 600)
+        thump = np.sin(2 * math.pi * 120 * _t(0.12)) * _env(n(0.12), 0.001, 0.03)
+        return _norm(b * _env(len(b), 0.0008, 0.025) + 0.6 * thump, 0.8)
+    if name == "drum":
+        t = _t(1.0)
+        f = 70 * np.exp(-t * 3) + 38
+        body = np.sin(2 * math.pi * np.cumsum(f) / SR) * _env(len(t), 0.002, 0.35)
+        skin = _lowpass(_RNG.standard_normal(len(t)).astype(np.float32), 700) * _env(len(t), 0.001, 0.08)
+        return _norm(body + 0.4 * skin, 0.95)
+    if name == "rustle":
+        b = _lowpass(_RNG.standard_normal(n(0.25)).astype(np.float32), 5000)
+        b = b * (0.5 + 0.5 * np.sin(np.linspace(0, 5 * math.pi, len(b)))) ** 2
+        return _norm(b * np.sin(np.linspace(0, math.pi, len(b))), 0.4)
     raise KeyError(f"unbekannter SFX: {name}")
 
 

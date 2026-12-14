@@ -1,0 +1,14 @@
+{"voice":"am_michael","music":"dark","music_gain":0.10,
+ "lines":[
+  {"t":0.4,"max":2.7,"text":"The Greeks leave a giant wooden horse at the gates."},
+  {"t":3.4,"max":2.3,"text":"One Trojan says: it's a trap."},
+  {"t":6.0,"max":1.5,"text":"The other: free horse!"},
+  {"t":8.3,"max":1.7,"text":"Spoiler: the doubter was right."}],
+ "sfx":[
+  {"t":0.0,"name":"drum","gain":0.5},
+  {"t":1.1,"name":"rustle","gain":0.5},{"t":2.4,"name":"rustle","gain":0.4},
+  {"t":3.12,"name":"whoosh","gain":0.35},{"t":5.83,"name":"whoosh","gain":0.35},
+  {"t":6.9,"name":"pop","gain":0.4},
+  {"t":7.55,"name":"slap","gain":0.9},
+  {"t":7.96,"name":"whoosh","gain":0.35},{"t":8.9,"name":"rustle","gain":0.4}],
+ "ambience":{"wind":0.5,"crowd":0.18}}

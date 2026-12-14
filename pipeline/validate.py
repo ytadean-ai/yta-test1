@@ -21,7 +21,7 @@ ACTS = {"idle", "talk", "eat", "drink", "choke", "fall", "dead", "panic", "cheer
 EMOS = {"neutral", "happy", "angry", "scared", "sick", "dead", "sus", "sad"}
 CAMS = {"push", "pull", "punch", "pan", "static"}
 SFX = {"whoosh", "pop", "thud", "ding", "cash", "zap", "chomp", "gulp", "cough", "boing", "fall", "sting",
-       "tick", "sparkle", "slash"}
+       "tick", "sparkle", "slash", "slap", "drum", "rustle"}
 
 
 def check(path: Path) -> list[str]:
