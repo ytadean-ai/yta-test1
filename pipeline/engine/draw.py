@@ -506,6 +506,14 @@ def draw_prop(ctx, spec: dict, lt: float):
     anim = spec.get("anim")
     rot = spec.get("rot", 0.0)
     sc = 1.0
+    if spec.get("t_end") is not None and lt > spec["t_end"]:
+        return
+    mv = spec.get("move")
+    if mv:
+        q = max(0.0, min(1.0, (lt - mv.get("t0", 0.0)) / max(mv.get("dur", 0.6), 0.01)))
+        q = q * q * (3 - 2 * q)
+        x += (mv["to"][0] - x) * q
+        y += (mv["to"][1] - y) * q
     if anim == "pop":
         sc = ease_back(min(1, lt / 0.25))
     elif anim == "drop":
@@ -524,11 +532,11 @@ def draw_prop(ctx, spec: dict, lt: float):
     ctx.translate(x, y)
     ctx.rotate(rot)
     ctx.scale(s * sc, s * sc)
-    draw_prop_shape(ctx, kind, 1.0, lt, txt=spec.get("text", ""), glow=spec.get("glow"))
+    draw_prop_shape(ctx, kind, 1.0, lt, txt=spec.get("text", ""), glow=spec.get("glow"), spec=spec)
     ctx.restore()
 
 
-def draw_prop_shape(ctx, kind, s, lt, held_item=False, txt="", glow=None):
+def draw_prop_shape(ctx, kind, s, lt, held_item=False, txt="", glow=None, spec=None):
     ctx.save()
     ctx.scale(s, s)
     if glow:
@@ -737,7 +745,8 @@ def draw_prop_shape(ctx, kind, s, lt, held_item=False, txt="", glow=None):
         rrect(ctx, -130, -100, 260, 100, 10)
         fs(ctx, hexc("#7A1E2A"))
     else:
-        text(ctx, kind.upper(), 0, -40, 40)
+        from . import fx
+        fx.draw_kind(ctx, kind, lt, txt, glow, spec)
     ctx.restore()
 
 
@@ -957,6 +966,13 @@ def draw_set(ctx, name: str, param: str = ""):
             ctx.close_path()
             ctx.set_source_rgba(*hexc(c2))
             ctx.fill()
+    elif name == "void":
+        g = cairo.RadialGradient(W / 2, 800, 50, W / 2, 800, 1300)
+        g.add_color_stop_rgba(0, 0.16, 0.05, 0.07, 1)
+        g.add_color_stop_rgba(1, 0.03, 0.03, 0.04, 1)
+        ctx.rectangle(0, 0, W, H)
+        ctx.set_source(g)
+        ctx.fill()
     elif name == "plain":
         ctx.rectangle(0, 0, W, H)
         ctx.set_source_rgba(*hexc(param or "#2A2C38"))

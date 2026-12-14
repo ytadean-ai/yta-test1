@@ -88,6 +88,28 @@ bei eat/drink/choke/fall, Wort-für-Wort-Untertitel, Mundbewegung bei `talk: tru
 Neue Figuren: Eintrag in `CAST` (`engine/draw.py`) mit Kleidungsfarbe, Hut, Bart.
 Neue Kulissen/Requisiten: Funktion in `draw_set` / `draw_prop_shape` ergänzen und in `validate.py` eintragen.
 
+## Effekt-Bibliothek 2 (aus Motion-Design-Referenz gelernt)
+
+Aus einem Referenzvideo (Motion-Graphics-Tutorial) übernommene, auf Geschichts-Shorts angepasste Techniken.
+Demo: `python3 make_short.py episodes/fx-demo.json` (nicht zum Hochladen gedacht).
+
+| Effekt | Einsatz im JSON | Geschichts-Nutzen |
+|---|---|---|
+| **Panel-Fenster** (Szene-in-Szene, slidet ein) | `"panels": [{"set":…, "x","y","w","h","fx","fy","zoom","props":[…],"actors":[…]}]` | Detail einblenden: Dokument, Karte, Nahaufnahme, während die Hauptszene weiterläuft |
+| **Dokument mit Text-Markierung** | Requisite `document`: `"text":"Zeile1\|Zeile2"`, `"hl":[2,3]`, `"hl_t0"`, `"skin":"parchment\|dark"`, `"scroll"` | Gesetze, Briefe, Verträge – Schlüsselzeile wird markiert |
+| **Typewriter-Textbox** | Requisite `typebox`: `"text"`, `"cps"`, `"t0"`, `"skin"` | Erlasse, Telegramme, Briefe tippen sich selbst |
+| **Hand / Cursor** (greift, zieht, klickt) | Requisiten `hand` (`"grab":true`), `cursor` (`"click":0.35`) + `"move":{"to":[x,y],"t0","dur"}` | Objekte „ziehen“, Gold übergeben, Zeigegesten |
+| **Requisiten-Bewegung** | jede Requisite: `"move"`, `"t_end"` (ausblenden) | gleitende Bewegung zwischen zwei Punkten |
+| **Punkt-Matrix-Titel** (Streu-Reveal) | Shot: `"label_style":"dots"`, `"label_color"`; oder Requisite `dotbanner` | Kapitel-/Titelkarten |
+| **Neon-Glow-Wort** | Shot: `"label_style":"neon"`; oder Requisite `neon` (`"text"`,`"glow"`,`"size"`) | Betonung („IT DOESN'T“) |
+| **Leuchtender Ring** | Requisite `ring` (`"glow"`,`"r"`) + Kulisse `void` | Energie/Spannung hinter Titel oder Objekt |
+| **Partikel-Übergang** | Shot: `"trans":"particles"`, `"trans_color"` | Szenenwechsel mit Funkenflug |
+| **Ring-Wipe** | Shot: `"trans":"ringwipe"`, `"trans_color"` | Betonter Szenenwechsel |
+| **Pill-Untertitel** | Episode: `"caption":"pill"` | ruhiger, kompakter Untertitel statt großem Gelb (für ernste Themen, Variante B) |
+
+Lern-Hinweis: Das Referenzvideo war ein Software-Tutorial. Übernommen wurde nur die Bewegungssprache, kein Inhalt und
+keine Marke. UI-spezifische Elemente (Chat-Fenster, Datei-Icons, Logos) wurden nicht nachgebaut.
+
 ## Grenzen (ehrlich)
 
 - Figuren sind einfache Puppen-Rigs: weniger lebendig als handanimierte Shorts.

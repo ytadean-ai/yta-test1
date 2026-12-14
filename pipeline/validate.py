@@ -11,10 +11,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from engine.draw import CAST  # noqa: E402
 
 SETS = {"throne_room", "banquet", "kitchen", "dungeon", "battlefield", "castle", "graveyard", "roman_hall",
-        "sea", "parchment", "burst", "burst_dark", "burst_red", "burst_green", "plain"}
+        "sea", "parchment", "burst", "burst_dark", "burst_red", "burst_green", "plain", "void"}
 PROPS = {"drumstick", "goblet", "bottle", "plate", "skull", "tombstone", "sword", "knife", "horn", "stone",
          "coins", "coin", "scroll", "clock", "weight", "sign", "question", "exclaim", "table", "bars",
-         "narwhal", "goat", "stopwatch", "spark", "tape", "throne"}
+         "narwhal", "goat", "stopwatch", "spark", "tape", "throne",
+         "document", "typebox", "cursor", "hand", "ring", "dotbanner", "neon"}
 ACTS = {"idle", "talk", "eat", "drink", "choke", "fall", "dead", "panic", "cheer", "point", "hold", "hold2",
         "shrug", "think", "sneak", "swing"}
 EMOS = {"neutral", "happy", "angry", "scared", "sick", "dead", "sus", "sad"}
