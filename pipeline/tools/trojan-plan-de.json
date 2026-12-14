@@ -1,0 +1,19 @@
+{"engine":"espeak","espeak_voice":"mb-de6","wpm":200,"music":"playful","music_gain":0.13,
+ "music_gaps":[[7.5,7.95]],
+ "lines":[
+  {"t":0.35,"max":2.4,"text":"Ein riesiges Holzpferd."},
+  {"t":3.25,"max":2.6,"text":"Ein Geschenk eurer Erzfeinde."},
+  {"t":5.95,"max":1.5,"text":"Und niemand findet das verdächtig?","pitch":50},
+  {"t":8.25,"max":1.7,"text":"Großartig!","wpm":120,"pitch":28}],
+ "sfx":[
+  {"t":0.0,"name":"whoosh","gain":0.4},
+  {"t":0.9,"name":"rustle","gain":0.45},{"t":2.2,"name":"rustle","gain":0.35},
+  {"t":3.12,"name":"whoosh","gain":0.3},
+  {"t":3.5,"name":"tick","gain":0.3},{"t":3.95,"name":"tick","gain":0.3},{"t":4.4,"name":"rustle","gain":0.3},
+  {"t":4.9,"name":"boing","gain":0.4},
+  {"t":5.85,"name":"whoosh","gain":0.5},
+  {"t":7.55,"name":"slap","gain":0.9},
+  {"t":7.96,"name":"whoosh","gain":0.3},
+  {"t":8.2,"name":"sting","gain":0.5},
+  {"t":9.2,"name":"rustle","gain":0.4}],
+ "ambience":{"wind":0.4,"crowd":0.22}}

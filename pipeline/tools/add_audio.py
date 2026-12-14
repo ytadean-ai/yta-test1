@@ -65,6 +65,19 @@ def crowd(n):
     return y * mod
 
 
+def espeak(text, tmp, voice="mb-de6", wpm=175, pitch=45, amp=170):
+    f = tmp / "e.wav"
+    subprocess.run(["espeak-ng", "-v", voice, "-s", str(int(wpm)), "-p", str(pitch), "-a", str(amp),
+                    text, "-w", str(f)], check=True)
+    import wave
+    with wave.open(str(f), "rb") as w:
+        sr = w.getframerate()
+        x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32767
+    if sr != SR:
+        x = np.interp(np.arange(0, len(x), sr / SR), np.arange(len(x)), x).astype(np.float32)
+    return A.trim_silence(x)
+
+
 def main(vin, planf, vout):
     plan = json.loads(Path(planf).read_text())
     dur = probe(vin)
@@ -73,12 +86,22 @@ def main(vin, planf, vout):
 
     # Sprecher
     voice = np.zeros(n, np.float32)
-    v = A.Voice(ROOT / "models", plan.get("voice", "am_michael"))
+    eng = plan.get("engine", "kokoro")
+    v = A.Voice(ROOT / "models", plan.get("voice", "am_michael")) if eng == "kokoro" else None
     for ln in plan["lines"]:
-        s = v.say(ln["text"], 1.0)
-        spd = max(1.0, (len(s) / SR) / ln["max"]) if "max" in ln else 1.0
-        if spd > 1.0:
-            s = v.say(ln["text"], min(spd, 1.4))
+        if eng == "espeak":
+            base = plan.get("wpm", 175)
+            wpm = ln.get("wpm", base)
+            ev = dict(voice=plan.get("espeak_voice", "mb-de6"), pitch=ln.get("pitch", 45))
+            s = espeak(ln["text"], tmp, wpm=wpm, **ev)
+            if "max" in ln and len(s) / SR > ln["max"]:
+                s = espeak(ln["text"], tmp, wpm=wpm * len(s) / SR / ln["max"], **ev)
+            s = s * ln.get("gain", 1.0)
+        else:
+            s = v.say(ln["text"], 1.0)
+            spd = max(1.0, (len(s) / SR) / ln["max"]) if "max" in ln else 1.0
+            if spd > 1.0:
+                s = v.say(ln["text"], min(spd, 1.4))
         print(f'{ln["t"]:5.2f}s  {len(s)/SR:4.2f}s  {ln["text"]}')
         A.place(voice, s, ln["t"], 1.0)
     voice = ffaf(voice, "highpass=f=90,equalizer=f=3000:t=q:w=1.2:g=3,"
@@ -103,6 +126,10 @@ def main(vin, planf, vout):
         m = A.music(dur, plan["music"])[:n]
         mus[:len(m)] = m * plan.get("music_gain", 0.12)
 
+    for a, b in plan.get("music_gaps", []):  # kurze Musikpause (Komik)
+        g = np.ones(n, np.float32); i, j = int(a * SR), int(b * SR); r = int(0.05 * SR)
+        g[i:j] = 0; g[i - r:i] = np.linspace(1, 0, r); g[j:j + r] = np.linspace(0, 1, r)
+        mus *= g
     # Ducking unter Sprecher
     env = smooth(np.abs(voice), int(0.12 * SR))
     env = np.clip(env / (env.max() or 1) * 4, 0, 1)
