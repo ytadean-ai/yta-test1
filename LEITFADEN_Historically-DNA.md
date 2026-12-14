@@ -313,3 +313,10 @@ Meme-Inserts (Liste, ⚠ Rechte prüfen): __
 ## 10. Abgrenzung
 
 Diese Schablone beschreibt **Struktur, Tempo und Handwerk**. Nicht übernehmen: Kanalname, Figuren-Designs, Running-Gag-Figuren (z. B. „Waldo“), Serientitel „Historically EXTRA long Facts“, Akzent-Positionierung. Eigene Figuren, eigener Erzähler, eigener Serienname – sonst Verwechslungs- und Urheberrechtsrisiko. Meme-/Filmclips nur im Rahmen von Fair Use/Zitatrecht.
+
+---
+
+## 11. Umsetzung
+
+Die Schablone ist als kostenlose Render-Pipeline umgesetzt: [`pipeline/`](pipeline/README.md).
+Neues Thema = neue JSON-Datei in `pipeline/episodes/`, Themen-Backlog in `pipeline/topics.md`.

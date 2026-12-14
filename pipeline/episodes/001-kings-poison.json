@@ -1,0 +1,1002 @@
+{
+ "title": "How KINGS survived POISON",
+ "variant": "A-Eskalation",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "target_seconds": 70,
+ "music": "playful",
+ "sources": [
+  "Suetonius, Claudius 44 / Tacitus, Annalen 12.66-67 (Vorkoster Halotus)",
+  "Appian, Mithridatische Kriege 111 (Mithridates, Gift wirkt nicht, Leibwächter Bituitus)",
+  "Ambroise Paré, Bezoar-Versuch am verurteilten Koch (1575), 7 Stunden",
+  "Einhorn-Horn = Narwal-Stoßzahn (Handel im Mittelalter/Renaissance)"
+ ],
+ "beats": [
+  {
+   "vo": "If you were a medieval king, your most dangerous enemy was... | your lunch.",
+   "shots": [
+    {
+     "set": "banquet",
+     "cam": {
+      "type": "push",
+      "zoom": 1.12
+     },
+     "props": [
+      {
+       "p": "table",
+       "x": 540,
+       "y": 1340,
+       "z": 1
+      },
+      {
+       "p": "plate",
+       "x": 400,
+       "y": 1180,
+       "z": 2
+      },
+      {
+       "p": "goblet",
+       "x": 700,
+       "y": 1180,
+       "z": 2
+      }
+     ],
+     "actors": [
+      {
+       "c": "king",
+       "x": 540,
+       "y": 1300,
+       "s": 1.25,
+       "act": "eat",
+       "emo": "happy",
+       "hold": "drumstick"
+      }
+     ]
+    },
+    {
+     "set": "burst_dark",
+     "w": 0.8,
+     "cam": {
+      "type": "punch",
+      "zoom": 1.25,
+      "fy": 900
+     },
+     "shake": true,
+     "sfx": [
+      "sting@0"
+     ],
+     "props": [
+      {
+       "p": "drumstick",
+       "x": 540,
+       "y": 1050,
+       "s": 3.2,
+       "glow": "#8E4CF0"
+      },
+      {
+       "p": "skull",
+       "x": 540,
+       "y": 760,
+       "s": 1.2,
+       "anim": "pop",
+       "delay": 0.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Armies are loud. | Assassins are not.",
+   "shots": [
+    {
+     "set": "battlefield",
+     "cam": {
+      "type": "pan",
+      "dx": 120
+     },
+     "actors": [
+      {
+       "c": "soldier",
+       "x": 250,
+       "act": "cheer",
+       "hold": "sword"
+      },
+      {
+       "c": "soldier",
+       "x": 540,
+       "act": "cheer",
+       "emo": "angry",
+       "hold": "sword"
+      },
+      {
+       "c": "soldier",
+       "x": 830,
+       "act": "cheer",
+       "hold": "sword"
+      }
+     ]
+    },
+    {
+     "set": "kitchen",
+     "cam": {
+      "type": "push",
+      "zoom": 1.15
+     },
+     "actors": [
+      {
+       "c": "assassin",
+       "x": 520,
+       "s": 1.25,
+       "act": "sneak",
+       "emo": "sus",
+       "enter": "left"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Poison was cheap, quiet, | and almost impossible to trace.",
+   "shots": [
+    {
+     "set": "kitchen",
+     "cam": {
+      "type": "push",
+      "zoom": 1.1
+     },
+     "props": [
+      {
+       "p": "goblet",
+       "x": 760,
+       "y": 1340,
+       "s": 1.6,
+       "glow": "#7CFF4F",
+       "z": 1
+      }
+     ],
+     "actors": [
+      {
+       "c": "assassin",
+       "x": 440,
+       "s": 1.25,
+       "act": "hold",
+       "emo": "sus",
+       "hold": "bottle"
+      }
+     ]
+    },
+    {
+     "set": "burst_green",
+     "cam": {
+      "type": "punch",
+      "zoom": 1.2
+     },
+     "label": "UNTRACEABLE",
+     "props": [
+      {
+       "p": "bottle",
+       "x": 540,
+       "y": 1250,
+       "s": 2.6,
+       "anim": "pulse"
+      },
+      {
+       "p": "question",
+       "x": 820,
+       "y": 900,
+       "anim": "pop",
+       "delay": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "So kings came up with a plan.",
+   "pause": 0.15,
+   "shots": [
+    {
+     "set": "throne_room",
+     "cam": {
+      "type": "push",
+      "zoom": 1.15,
+      "fy": 950
+     },
+     "props": [
+      {
+       "p": "throne",
+       "x": 540,
+       "y": 1340,
+       "z": -1
+      }
+     ],
+     "actors": [
+      {
+       "c": "king",
+       "x": 540,
+       "y": 1330,
+       "s": 1.25,
+       "act": "point",
+       "emo": "happy",
+       "talk": true
+      }
+     ],
+     "sfx": [
+      "ding@0.2"
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Solution number one: the food taster.",
+   "shots": [
+    {
+     "set": "burst",
+     "cam": {
+      "type": "static"
+     },
+     "label": "1. THE FOOD TASTER",
+     "sfx": [
+      "ding@0.1"
+     ],
+     "actors": [
+      {
+       "c": "taster",
+       "x": 540,
+       "y": 1340,
+       "s": 1.5,
+       "act": "idle",
+       "emo": "scared",
+       "enter": "pop"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Some poor guy eats a bite of everything first.",
+   "shots": [
+    {
+     "set": "banquet",
+     "cam": {
+      "type": "push",
+      "zoom": 1.12
+     },
+     "props": [
+      {
+       "p": "table",
+       "x": 540,
+       "y": 1340,
+       "z": 1
+      },
+      {
+       "p": "plate",
+       "x": 300,
+       "y": 1180,
+       "z": 2
+      }
+     ],
+     "actors": [
+      {
+       "c": "taster",
+       "x": 320,
+       "s": 1.15,
+       "act": "eat",
+       "emo": "scared",
+       "hold": "drumstick"
+      },
+      {
+       "c": "king",
+       "x": 780,
+       "s": 1.15,
+       "face": -1,
+       "act": "idle",
+       "emo": "sus"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "If he survives, the king eats.",
+   "shots": [
+    {
+     "set": "banquet",
+     "cam": {
+      "type": "punch",
+      "zoom": 1.2,
+      "fx": 700
+     },
+     "props": [
+      {
+       "p": "table",
+       "x": 540,
+       "y": 1340,
+       "z": 1
+      }
+     ],
+     "actors": [
+      {
+       "c": "taster",
+       "x": 300,
+       "s": 1.15,
+       "act": "cheer",
+       "emo": "happy"
+      },
+      {
+       "c": "king",
+       "x": 780,
+       "s": 1.15,
+       "face": -1,
+       "act": "eat",
+       "emo": "happy",
+       "hold": "drumstick"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Genius, right? | Except some poisons take hours to work.",
+   "shots": [
+    {
+     "set": "burst",
+     "w": 0.6,
+     "cam": {
+      "type": "static"
+     },
+     "actors": [
+      {
+       "c": "king",
+       "x": 540,
+       "s": 1.4,
+       "act": "cheer",
+       "emo": "happy"
+      }
+     ]
+    },
+    {
+     "set": "burst_dark",
+     "w": 1.4,
+     "cam": {
+      "type": "push",
+      "zoom": 1.1
+     },
+     "label": "SLOW POISON",
+     "sfx": [
+      "tick@0",
+      "tick@0.5",
+      "tick@1.0",
+      "tick@1.5"
+     ],
+     "props": [
+      {
+       "p": "clock",
+       "x": 540,
+       "y": 1150,
+       "s": 2.2,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "By the time the taster feels sick, | the king has already | finished dessert.",
+   "shots": [
+    {
+     "set": "banquet",
+     "cam": {
+      "type": "push",
+      "zoom": 1.15,
+      "fx": 320
+     },
+     "props": [
+      {
+       "p": "table",
+       "x": 540,
+       "y": 1340,
+       "z": 1
+      }
+     ],
+     "actors": [
+      {
+       "c": "taster",
+       "x": 320,
+       "s": 1.15,
+       "act": "choke"
+      },
+      {
+       "c": "king",
+       "x": 780,
+       "s": 1.15,
+       "face": -1,
+       "act": "eat",
+       "emo": "happy",
+       "hold": "drumstick"
+      }
+     ]
+    },
+    {
+     "set": "banquet",
+     "cam": {
+      "type": "punch",
+      "zoom": 1.2,
+      "fx": 760
+     },
+     "props": [],
+     "actors": [
+      {
+       "c": "taster",
+       "x": 320,
+       "s": 1.15,
+       "act": "dead"
+      },
+      {
+       "c": "king",
+       "x": 780,
+       "s": 1.15,
+       "face": -1,
+       "act": "fall",
+       "delay": 0.25
+      }
+     ]
+    },
+    {
+     "set": "graveyard",
+     "cam": {
+      "type": "push",
+      "zoom": 1.08
+     },
+     "props": [
+      {
+       "p": "tombstone",
+       "x": 330,
+       "y": 1340,
+       "text": "RIP|TASTER",
+       "anim": "drop"
+      },
+      {
+       "p": "tombstone",
+       "x": 750,
+       "y": 1340,
+       "s": 1.2,
+       "text": "RIP|KING",
+       "anim": "drop",
+       "delay": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Even Emperor Claudius had a taster.",
+   "pause": 0.2,
+   "shots": [
+    {
+     "set": "roman_hall",
+     "cam": {
+      "type": "push",
+      "zoom": 1.12
+     },
+     "props": [
+      {
+       "p": "table",
+       "x": 540,
+       "y": 1340,
+       "z": 1
+      },
+      {
+       "p": "plate",
+       "x": 420,
+       "y": 1180,
+       "z": 2
+      }
+     ],
+     "actors": [
+      {
+       "c": "emperor",
+       "x": 400,
+       "s": 1.2,
+       "act": "eat",
+       "emo": "happy",
+       "hold": "drumstick",
+       "label": "CLAUDIUS"
+      },
+      {
+       "c": "servant",
+       "x": 780,
+       "s": 1.1,
+       "face": -1,
+       "act": "idle",
+       "label": "HALOTUS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Ancient writers suspected the taster | helped poison him.",
+   "shots": [
+    {
+     "set": "roman_hall",
+     "cam": {
+      "type": "punch",
+      "zoom": 1.3,
+      "fx": 780,
+      "fy": 1000
+     },
+     "actors": [
+      {
+       "c": "emperor",
+       "x": 400,
+       "s": 1.2,
+       "act": "idle",
+       "emo": "happy"
+      },
+      {
+       "c": "servant",
+       "x": 780,
+       "s": 1.1,
+       "face": -1,
+       "act": "hold",
+       "emo": "sus",
+       "hold": "bottle"
+      }
+     ]
+    },
+    {
+     "set": "roman_hall",
+     "cam": {
+      "type": "static"
+     },
+     "shake": true,
+     "props": [
+      {
+       "p": "tape",
+       "x": 540,
+       "y": 1500,
+       "z": 3
+      }
+     ],
+     "actors": [
+      {
+       "c": "emperor",
+       "x": 540,
+       "s": 1.25,
+       "act": "fall"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Solution number two: magic.",
+   "pause": 0.15,
+   "shots": [
+    {
+     "set": "burst",
+     "cam": {
+      "type": "static"
+     },
+     "label": "2. MAGIC",
+     "sfx": [
+      "sparkle@0.1"
+     ],
+     "actors": [
+      {
+       "c": "wizard",
+       "x": 540,
+       "s": 1.45,
+       "act": "cheer",
+       "emo": "happy",
+       "enter": "pop"
+      }
+     ],
+     "props": [
+      {
+       "p": "spark",
+       "x": 260,
+       "y": 900,
+       "z": 2
+      },
+      {
+       "p": "spark",
+       "x": 820,
+       "y": 780,
+       "z": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Royals paid fortunes for unicorn horns, | which were actually narwhal teeth.",
+   "shots": [
+    {
+     "set": "throne_room",
+     "cam": {
+      "type": "push",
+      "zoom": 1.12
+     },
+     "props": [
+      {
+       "p": "coins",
+       "x": 820,
+       "y": 1340,
+       "s": 1.4,
+       "anim": "pop",
+       "z": 1
+      }
+     ],
+     "actors": [
+      {
+       "c": "king",
+       "x": 430,
+       "s": 1.25,
+       "act": "hold",
+       "emo": "happy",
+       "hold": "horn"
+      }
+     ],
+     "sfx": [
+      "cash@0.2"
+     ]
+    },
+    {
+     "set": "sea",
+     "cam": {
+      "type": "pan",
+      "dx": 100,
+      "fy": 1000
+     },
+     "label": "NARWHAL",
+     "props": [
+      {
+       "p": "narwhal",
+       "x": 470,
+       "y": 1100,
+       "s": 1.6,
+       "anim": "float"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Or bezoar stones, basically hairballs from a goat's stomach.",
+   "shots": [
+    {
+     "set": "castle",
+     "cam": {
+      "type": "push",
+      "zoom": 1.1
+     },
+     "props": [
+      {
+       "p": "goat",
+       "x": 420,
+       "y": 1340,
+       "s": 1.6
+      },
+      {
+       "p": "stone",
+       "x": 780,
+       "y": 1200,
+       "s": 1.6,
+       "anim": "pop",
+       "delay": 0.4
+      }
+     ],
+     "sfx": [
+      "boing@0.4"
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "In 1575, a royal surgeon tested one on a cook who was sentenced to death.",
+   "shots": [
+    {
+     "set": "dungeon",
+     "cam": {
+      "type": "push",
+      "zoom": 1.1
+     },
+     "label": "1575",
+     "props": [
+      {
+       "p": "bars",
+       "x": 760,
+       "y": 1340,
+       "z": 1
+      }
+     ],
+     "actors": [
+      {
+       "c": "doctor",
+       "x": 330,
+       "s": 1.2,
+       "act": "hold",
+       "emo": "neutral",
+       "hold": "stone"
+      },
+      {
+       "c": "chef",
+       "x": 760,
+       "s": 1.1,
+       "face": -1,
+       "act": "idle",
+       "emo": "scared"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "They poisoned him, | gave him the stone...",
+   "shots": [
+    {
+     "set": "dungeon",
+     "cam": {
+      "type": "punch",
+      "zoom": 1.25,
+      "fx": 600
+     },
+     "actors": [
+      {
+       "c": "chef",
+       "x": 600,
+       "s": 1.25,
+       "face": -1,
+       "act": "drink",
+       "emo": "scared",
+       "hold": "goblet"
+      }
+     ]
+    },
+    {
+     "set": "dungeon",
+     "cam": {
+      "type": "push",
+      "zoom": 1.15
+     },
+     "actors": [
+      {
+       "c": "chef",
+       "x": 600,
+       "s": 1.25,
+       "face": -1,
+       "act": "hold",
+       "emo": "happy",
+       "hold": "stone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "and he died seven hours later.",
+   "pause": 0.35,
+   "shots": [
+    {
+     "set": "graveyard",
+     "cam": {
+      "type": "static"
+     },
+     "shake": true,
+     "props": [
+      {
+       "p": "tombstone",
+       "x": 540,
+       "y": 1340,
+       "s": 1.4,
+       "text": "7 HOURS|LATER",
+       "anim": "drop"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Solution number three was the craziest.",
+   "pause": 0.15,
+   "shots": [
+    {
+     "set": "burst_red",
+     "cam": {
+      "type": "static"
+     },
+     "label": "3. DRINK IT|YOURSELF",
+     "sfx": [
+      "sting@0.05"
+     ],
+     "actors": [
+      {
+       "c": "mithridates",
+       "x": 540,
+       "s": 1.45,
+       "act": "idle",
+       "emo": "happy",
+       "enter": "pop",
+       "hold": "goblet"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "King Mithridates drank tiny doses of poison, | every single day.",
+   "shots": [
+    {
+     "set": "throne_room",
+     "cam": {
+      "type": "push",
+      "zoom": 1.12
+     },
+     "label": "DAY 1",
+     "actors": [
+      {
+       "c": "mithridates",
+       "x": 540,
+       "s": 1.3,
+       "act": "drink",
+       "emo": "sick",
+       "hold": "goblet",
+       "label": "MITHRIDATES"
+      }
+     ]
+    },
+    {
+     "set": "throne_room",
+     "cam": {
+      "type": "punch",
+      "zoom": 1.2
+     },
+     "label": "DAY 3000",
+     "actors": [
+      {
+       "c": "mithridates",
+       "x": 540,
+       "s": 1.3,
+       "act": "cheer",
+       "emo": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "Years later, he lost a war and tried to poison himself. | Nothing happened.",
+   "shots": [
+    {
+     "set": "throne_room",
+     "cam": {
+      "type": "push",
+      "zoom": 1.1
+     },
+     "actors": [
+      {
+       "c": "mithridates",
+       "x": 540,
+       "s": 1.3,
+       "act": "drink",
+       "emo": "sad",
+       "hold": "bottle"
+      }
+     ]
+    },
+    {
+     "set": "throne_room",
+     "cam": {
+      "type": "punch",
+      "zoom": 1.25
+     },
+     "sfx": [
+      "boing@0.1"
+     ],
+     "props": [
+      {
+       "p": "question",
+       "x": 760,
+       "y": 880,
+       "anim": "pop",
+       "delay": 0.1,
+       "z": 2
+      }
+     ],
+     "actors": [
+      {
+       "c": "mithridates",
+       "x": 540,
+       "s": 1.3,
+       "act": "shrug",
+       "emo": "neutral"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vo": "So he asked his bodyguard to finish the job. | With a sword.",
+   "shots": [
+    {
+     "set": "throne_room",
+     "cam": {
+      "type": "push",
+      "zoom": 1.12
+     },
+     "actors": [
+      {
+       "c": "mithridates",
+       "x": 380,
+       "s": 1.25,
+       "act": "point",
+       "emo": "sad",
+       "talk": true
+      },
+      {
+       "c": "guard",
+       "x": 800,
+       "s": 1.25,
+       "face": -1,
+       "act": "hold",
+       "emo": "scared",
+       "hold": "sword"
+      }
+     ]
+    },
+    {
+     "set": "plain",
+     "param": "#000000",
+     "w": 0.6,
+     "flash": true,
+     "sfx": [
+      "slash@0"
+     ],
+     "cam": {
+      "type": "static"
+     }
+    }
+   ]
+  },
+  {
+   "vo": "So remember: your most dangerous enemy was...",
+   "pause": 0.3,
+   "shots": [
+    {
+     "set": "banquet",
+     "cam": {
+      "type": "push",
+      "zoom": 1.2
+     },
+     "props": [
+      {
+       "p": "table",
+       "x": 540,
+       "y": 1340,
+       "z": 1
+      },
+      {
+       "p": "plate",
+       "x": 540,
+       "y": 1180,
+       "z": 2
+      }
+     ],
+     "actors": [
+      {
+       "c": "king",
+       "x": 540,
+       "y": 1300,
+       "s": 1.25,
+       "act": "hold",
+       "emo": "sus",
+       "hold": "drumstick"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
